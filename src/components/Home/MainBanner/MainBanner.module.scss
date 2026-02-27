@@ -1,0 +1,24 @@
+.main-banner {
+  background: url("../../../assets/images/MainBanner.jpg") center / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  .intro {
+    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .title {
+    font-size: 4rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .description {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #787d87;
+  }
+}

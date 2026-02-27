@@ -1,0 +1,22 @@
+.topbar {
+    padding: 10px 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 100;
+    background-color: rgba($background, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+    .logo {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #000;
+        text-decoration: none;
+    }
+}
