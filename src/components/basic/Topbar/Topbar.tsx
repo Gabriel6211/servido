@@ -3,15 +3,16 @@ import { IconButton } from "../IconButton";
 import { ShoppingCart, Sun, Moon } from "lucide-react";
 import { useContext } from "react";
 import { ThemeContext } from "../ThemeProvider/ThemeContext";
+import { Link } from "react-router-dom";
 
 const Topbar = () => {
   const { theme, setTheme } = useContext(ThemeContext);
 
   return (
     <nav className={styles.topbar}>
-      <a href="/" className={styles.logo}>
+      <Link to="/" className={styles.logo}>
         Servido
-      </a>
+      </Link>
       <div className={styles.buttons}>
         <IconButton
           className={styles["theme-button"]}

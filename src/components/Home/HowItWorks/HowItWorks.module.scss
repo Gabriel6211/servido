@@ -1,6 +1,6 @@
 .how-it-works {
   @include flex(column, center, flex-start);
-  padding-block: 2rem;
+  padding-block: 3rem;
   h4 {
     @include font-sans(0.85rem, 600, var(--foreground));
     text-transform: uppercase;

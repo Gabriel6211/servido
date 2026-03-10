@@ -16,9 +16,9 @@ type Variant = "primary" | "secondary";
 const Button = ({
   children,
   onClick,
-  className,
+  className = "",
   disabled,
-  type,
+  type = "button",
   variant,
   icon,
   iconPosition = "left",

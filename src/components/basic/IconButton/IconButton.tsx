@@ -6,9 +6,9 @@ interface IconButtonProps {
   className?: string;
 }
 
-const IconButton = ({ icon, onClick, className }: IconButtonProps) => {
+const IconButton = ({ icon, onClick, className= "" }: IconButtonProps) => {
   return (
-    <button className={`${styles["icon-button"]} ${className}`} onClick={onClick}>
+    <button className={`${styles["icon-button"]} ${className}`} onClick={onClick} type="button">
       {icon}
     </button>
   );

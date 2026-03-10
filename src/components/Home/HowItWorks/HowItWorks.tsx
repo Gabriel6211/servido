@@ -28,7 +28,7 @@ const HowItWorks = () => {
       <h2>Pedí en 3 simples pasos</h2>
       <section className={styles["steps-container"]}>
         {steps.map((step, index) => (
-          <div className={styles["step"]}>
+          <div className={styles["step"]} key={step.title}>
             <div className={styles["step-icon"]}>{step.icon}</div>
             <span className={styles["step-number"]}>Paso 0{index + 1}</span>
             <h3 className={styles["step-title"]}>{step.title}</h3>

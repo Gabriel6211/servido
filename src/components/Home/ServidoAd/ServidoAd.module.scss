@@ -1,6 +1,6 @@
 .servido-ad {
   @include flex(column, center, center);
-  padding-block: 2rem;
+  padding-block: 3rem;
   h4 {
     @include font-sans(0.9rem, 500, var(--muted-foreground));
   }

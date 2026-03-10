@@ -1,7 +1,7 @@
 .promotions {
   @include flex(column, center, flex-start);
   background-color: var(--secondary);
-  padding-block: 2rem;
+  padding-block: 3rem;
   h4 {
     @include font-sans(0.85rem, 600, var(--foreground));
     text-transform: uppercase;
