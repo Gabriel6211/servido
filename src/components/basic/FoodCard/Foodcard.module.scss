@@ -1,0 +1,77 @@
+.food-card {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  @include flex(column, stretch, flex-start);
+  &:hover {
+    .image {
+      transition: transform 0.3s ease-in-out;
+      transform: scale(1.05);
+    }
+  }
+  .card-image-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    .image {
+      display: block;
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .promotion-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      @include font-sans(0.8rem, 600, var(--primary-foreground));
+      padding: 0.2rem 0.4rem;
+      border-radius: 1rem;
+      background-color: var(--primary);
+    }
+  }
+  .content {
+    padding: 0.75rem;
+    @include flex(column, stretch, flex-start);
+    flex: 1;
+    min-height: 0;
+    .title-and-price {
+      @include flex(row, center, space-between);
+      margin-bottom: 0.5rem;
+      .title {
+        @include font-serif(1.25rem, 600, var(--primary));
+      }
+      .price {
+        @include font-sans(1rem, 600, var(--primary));
+      }
+    }
+    .description {
+      @include font-sans(0.85rem, 400, var(--muted-foreground));
+      margin-bottom: 0.5rem;
+      flex: 1;
+    }
+    .rating-and-tags {
+      @include flex(row, center, space-between);
+      .rating-container {
+        @include flex(row, center, flex-start, 0.25rem);
+        .rating {
+          @include flex(row, center, flex-start, 0.25rem);
+          @include font-sans(0.85rem, 600, var(--foreground));
+        }
+        .rating-count {
+          @include font-sans(0.8rem, 400, var(--muted-foreground));
+        }
+      }
+      .tags-container {
+        @include flex(row, center, flex-start, 0.25rem);
+        .tag {
+          @include font-sans(0.7rem, 400, var(--secondary-foreground));
+          padding: 0.2rem 0.4rem;
+          border-radius: 1rem;
+          background-color: var(--secondary);
+        }
+      }
+    }
+  }
+}

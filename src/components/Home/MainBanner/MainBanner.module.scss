@@ -1,24 +1,107 @@
 .main-banner {
-  background: url("../../../assets/images/MainBanner.jpg") center / cover no-repeat;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   width: 100%;
-  .intro {
-    text-transform: uppercase;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #fff;
+  position: relative;
+  padding-block: 4rem;
+  .content {
+    @include flex(column, center, center, 1.5rem);
+    position: relative;
+    z-index: 10;
+    
+    .tag {
+      @include flex(row, center, center, 0.5rem);
+      @include font-sans(0.75rem, 400, var(--muted-foreground));
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background-color: var(--secondary);
+      color: var(--muted-foreground);
+      .tag-icon {
+        color: var(--primary);
+      }
+    }
+    .title {
+      @include font-serif(2.5rem, 800, var(--primary));
+      text-align: center;
+      margin: 0;
+      .title-highlight {
+        color: var(--ring);
+      }
+    }
+    .description {
+      @include font-sans(1rem, 400, var(--muted-foreground));
+      text-align: center;
+      max-width: 500px;
+      margin: 0;
+    }
+    .buttons {
+      @include flex(column, center, center, 0.75rem);
+      width: 100%;
+      .menu-button {
+        @include font-sans(0.85rem, 600, var(--primary-foreground));
+        padding-block: 0.75rem;
+        width: 100%;
+        svg,
+        span {
+          width: 16px;
+          height: 16px;
+        }
+      }
+      .reserve-button {
+        @include font-sans(0.85rem, 600, var(--primary));
+        padding-block: 0.75rem;
+        width: 100%;
+        svg,
+        span {
+          width: 16px;
+          height: 16px;
+        }
+      }
+      @include breakpoint-up(tablet) {
+        @include flex(row, center, center, 0.75rem);
+        width: auto;
+        .menu-button {
+          width: auto;
+        }
+        .reserve-button {
+          width: auto;
+        }
+      }
+    }
   }
-  .title {
-    font-size: 4rem;
-    font-weight: 600;
-    color: #fff;
-  }
-  .description {
-    font-size: 1.5rem;
-    font-weight: 400;
-    color: #787d87;
+  .background {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* lets clicks pass through to content below */
+    .background-lines {
+      position: absolute;
+      inset: 0;
+      background-color: var(--background);
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .background-bubbles {
+      position: absolute;
+      inset: 0;
+      .background-bubble {
+        position: absolute;
+        height: 100%;
+        width: 200px;
+        background-color: var(--primary);
+        box-shadow: 0 0 100px 100px var(--primary) / 0.03;
+        opacity: 0.03;
+        border-radius: 50%;
+        filter: blur(20px);
+        &:first-of-type {
+          left: 0;
+          transform: translateX(-50%);
+        }
+        &:last-of-type {
+          right: 0;
+          transform: translateX(50%);
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,33 @@
+.servido-ad {
+  @include flex(column, center, center);
+  padding-block: 2rem;
+  h4 {
+    @include font-sans(0.9rem, 500, var(--muted-foreground));
+  }
+  h2 {
+    @include font-serif(1.5rem, 600, var(--primary));
+  }
+  .benefits-container {
+    margin-top: 1rem;
+    width: 100%;
+    @include grid(repeat(1, 1fr), 1rem);
+    @include breakpoint-up(laptop) {
+      @include grid(repeat(3, 1fr), 1rem);
+    }
+    .benefit {
+      @include flex(column, center, center, 0.5rem);
+      .benefit-icon {
+        @include font-serif(1.25rem, 600, var(--primary));
+      }
+      .benefit-content {
+        @include flex(column, center, center);
+        .benefit-title {
+          @include font-sans(1rem, 600, var(--foreground));
+        }
+        .benefit-description {
+          @include font-sans(0.85rem, 400, var(--muted-foreground));
+        }
+      }
+    }
+  }
+}

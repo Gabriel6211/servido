@@ -1,0 +1,77 @@
+@use "sass:meta";
+@use "sass:map";
+
+// Breakpoint variables (mobile-first)
+$breakpoint-tablet: 640px;
+$breakpoint-laptop: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-wide: 1280px;
+$breakpoint-ultra: 1536px;
+
+$breakpoints: (
+  "tablet": $breakpoint-tablet,
+  "laptop": $breakpoint-laptop,
+  "desktop": $breakpoint-desktop,
+  "wide": $breakpoint-wide,
+  "ultra": $breakpoint-ultra,
+  // Size aliases
+  "sm": $breakpoint-tablet,
+  "md": $breakpoint-laptop,
+  "lg": $breakpoint-desktop,
+  "xl": $breakpoint-wide,
+  "2xl": $breakpoint-ultra,
+);
+
+@mixin breakpoint-up($size) {
+  @if meta.type-of($size) == string {
+    $width: map.get($breakpoints, $size);
+    @media (min-width: $width) {
+      @content;
+    }
+  } @else {
+    @media (min-width: $size) {
+      @content;
+    }
+  }
+}
+
+@mixin breakpoint-down($size) {
+  $width: null;
+  @if meta.type-of($size) == string {
+    $width: map.get($breakpoints, $size);
+  } @else {
+    $width: $size;
+  }
+  $max-width: $width - 1px;
+  @media (max-width: $max-width) {
+    @content;
+  }
+}
+
+@mixin flex($direction: row, $align: center, $justify: center, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+@mixin font-serif($size: 1rem, $weight: 400, $color: var(--primary)) {
+  font-family: var(--font-serif);
+  font-size: $size;
+  font-weight: $weight;
+  color: $color;
+}
+
+@mixin font-sans($size: 1rem, $weight: 400, $color: var(--primary)) {
+  font-family: var(--font-sans);
+  font-size: $size;
+  font-weight: $weight;
+  color: $color;
+}
+
+@mixin grid($columns: repeat(2, 1fr), $gap: 0) {
+  display: grid;
+  grid-template-columns: $columns;
+  gap: $gap;
+}

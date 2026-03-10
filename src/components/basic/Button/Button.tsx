@@ -8,6 +8,7 @@ interface ButtonProps {
   type?: "button" | "submit" | "reset";
   variant: Variant;
   icon?: React.ReactNode;
+  iconPosition?: "left" | "right";
 }
 
 type Variant = "primary" | "secondary";
@@ -20,6 +21,7 @@ const Button = ({
   type,
   variant,
   icon,
+  iconPosition = "left",
 }: ButtonProps) => {
   return (
     <button
@@ -28,8 +30,13 @@ const Button = ({
       disabled={disabled}
       type={type}
     >
+      {iconPosition === "left" && icon && (
+        <span className={styles["button-icon"]}>{icon}</span>
+      )}
       {children}
-      {icon && <span className="button__icon">{icon}</span>}
+      {iconPosition === "right" && icon && (
+        <span className={styles["button-icon"]}>{icon}</span>
+      )}
     </button>
   );
 };

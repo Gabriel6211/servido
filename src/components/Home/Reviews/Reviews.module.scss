@@ -1,0 +1,35 @@
+.reviews {
+  @include flex(column, center, flex-start);
+  background-color: var(--secondary);
+  padding-block: 2rem;
+  h4 {
+    @include font-sans(0.85rem, 600, var(--foreground));
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  h2 {
+    @include font-serif(1.75rem, 600, var(--primary));
+  }
+  .reviews-container {
+    margin-top: 1rem;
+    width: 100%;
+    @include grid(repeat(1, 1fr), 1rem);
+    @include breakpoint-up(laptop) {
+      @include grid(repeat(3, 1fr), 1rem);
+    }
+    .review-card {
+      @include flex(column, stretch, start, 0.5rem);
+      .rating-container {
+        @include flex(row, center, start, 0.1rem);
+      }
+      .review {
+        @include font-sans(0.9rem, 400, var(--muted-foreground));
+        font-style: italic;
+        flex: 1;
+      }
+      .name {
+        @include font-sans(0.85rem, 700, var(--muted-foreground));
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
-import { Outlet } from "react-router-dom";
-import "./Layout.scss";
-import { Topbar } from "../components/basic/Topbar";
+import { Outlet } from 'react-router-dom'
+import './Layout.scss'
+import { Topbar } from '../components/basic/Topbar'
 
 function Layout() {
   return (
@@ -13,7 +13,7 @@ function Layout() {
         <p>© {new Date().getFullYear()} Servido</p>
       </footer>
     </div>
-  );
+  )
 }
 
-export default Layout;
+export default Layout

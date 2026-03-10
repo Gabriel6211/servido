@@ -1,18 +1,23 @@
 .button {
+  @include flex(row, center, center, 0.5rem);
   padding: 0.5rem 1.25rem;
   border-radius: 0.5rem;
   border: none;
   cursor: pointer;
-  font-weight: 500;
 }
 
 .primary {
-  background-color: $primary-color;
-  color: #000;
-  
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  &:hover {
+    background-color: var(--primary-hover);
+  }
 }
 
 .secondary {
-  background-color: $secondary-color;
-  color: #fff;
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+  &:hover {
+    background-color: var(--secondary-hover);
+  }
 }

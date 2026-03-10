@@ -12,7 +12,8 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@use "${path.join(__dirname, 'src/styles/colors')}" as *;`,
+        loadPaths: [path.join(__dirname, 'src')],
+        additionalData: `@use "styles/mixins" as *;`,
       },
     },
   },
