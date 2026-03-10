@@ -1,0 +1,15 @@
+.table-info {
+  margin-block: 2rem;
+  .table-info-card {
+    @include flex(row, center, space-between);
+    .title {
+      @include font-serif(1.2rem, 800, var(--primary));
+    }
+    .description {
+      @include font-sans(0.9rem, 400, var(--muted-foreground));
+    }
+    .start-table-button {
+      @include font-sans(0.9rem, 600, var(--primary-foreground));
+    }
+  }
+}

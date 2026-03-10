@@ -1,0 +1,42 @@
+.how-it-works {
+  @include flex(column, center, flex-start);
+  padding-block: 3rem;
+  h4 {
+    @include font-sans(0.85rem, 600, var(--foreground));
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  h2 {
+    @include font-serif(1.75rem, 600, var(--primary));
+  }
+  .steps-container {
+    @include grid(repeat(1, 1fr), 2rem);
+    @include breakpoint-up(tablet) {
+      @include grid(repeat(3, 1fr), 2rem);
+    }
+    width: 100%;
+    margin-top: 2rem;
+    .step {
+      @include flex(column, center, flex-start, 0.5rem);
+      width: 100%;
+      .step-icon {
+        @include flex(row, center, center);
+        width: 4rem;
+        height: 4rem;
+        border-radius: 1rem;
+        background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+      }
+      .step-number {
+        @include font-sans(0.75rem, 600, var(--muted-foreground));
+        text-transform: uppercase;
+      }
+      .step-title {
+        @include font-serif(1.25rem, 600, var(--primary));
+      }
+      .step-description {
+        @include font-sans(0.9rem, 400, var(--muted-foreground));
+        text-align: center;
+      }
+    }
+  }
+}

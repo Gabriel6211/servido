@@ -1,0 +1,43 @@
+.chef-recommendation {
+  margin-block: 1rem;
+  h4 {
+    @include font-sans(0.85rem, 600, var(--foreground));
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .title-container {
+    @include flex(row, center, space-between);
+    .title {
+      @include font-serif(1.75rem, 800, var(--primary));
+    }
+    .view-menu-link {
+      display: none;
+      @include breakpoint-up(tablet) {
+        @include flex(row, center, center);
+      }
+      @include font-sans(0.85rem, 600, var(--foreground));
+      text-decoration: none;
+      color: var(--primary);
+      svg {
+        margin-top: 2px;
+      }
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  .food-cards-container {
+    margin-block: 1rem;
+    @include grid(repeat(1, 1fr), 1rem);
+    @include breakpoint-up(tablet) {
+      @include grid(repeat(2, 1fr), 1rem);
+    }
+  }
+  .view-menu-button {
+    width: 100%;
+    @include font-sans(0.85rem, 600, var(--primary-foreground));
+    @include breakpoint-up(tablet) {
+      display: none;
+    }
+  }
+}

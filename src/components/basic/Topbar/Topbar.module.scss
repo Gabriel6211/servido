@@ -1,22 +1,57 @@
 .topbar {
-    padding: 10px 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: fixed;
-    left: 0;
-    right: 0;
-    top: 0;
-    z-index: 100;
-    background-color: rgba($background, 0.6);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 10px 1rem;
+  @include flex(row, center, space-between);
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 100;
+  background-color: color-mix(in srgb, var(--background) 60%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 30%, transparent);
 
-    .logo {
-        font-size: 1rem;
-        font-weight: 600;
-        color: #000;
-        text-decoration: none;
+  .logo {
+    @include font-serif(1.25rem, 600, var(--primary));
+    text-decoration: none;
+  }
+  .buttons {
+    @include flex(row, center, center);
+    gap: 0.5rem;
+    .theme-button {
+      @include flex(row, center, center);
+      height: 2rem;
+      width: 2rem;
+      background-color: transparent;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.5rem;
+      transition: background-color 0.2s ease;
+      svg {
+        color: var(--primary);
+      }
+      &:hover {
+        background-color: var(--primary);
+        svg {
+          color: var(--primary-foreground);
+        }
+      }
     }
+    .cart-button {
+      background-color: var(--primary);
+      @include flex(row, center, center);
+      border: none;
+      border-radius: 100%;
+      padding: 0.5rem;
+      height: 2rem;
+      width: 2rem;
+      transition: filter 0.2s ease;
+      svg {
+        color: var(--primary-foreground);
+      }
+      &:hover {
+        filter: brightness(1.5);
+      }
+    }
+  }
 }
